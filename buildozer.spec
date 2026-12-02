@@ -1,4 +1,4 @@
-ini
+
 [app]
 ttile = Hybird Acoustic Radar
 package.name = acousticradar
