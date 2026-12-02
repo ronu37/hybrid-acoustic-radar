@@ -8,8 +8,8 @@ jobs:
       - uses: actions/checkout@V4
 
       - name: Set up Pyhton
-       uses: actions/setup-python@v5
-       with:
+        uses:  actions/setup-python@v5
+        with:
          python-version: '3.11'
       - name: Install Buildozer & Dependencies
         run: |
