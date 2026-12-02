@@ -1,6 +1,6 @@
 
 [app]
-ttile = Hybrid Acoustic Radar
+title = Hybrid Acoustic Radar
 package.name = acousticradar
 package.domain = org.forestpatrol
 source.dir = .
