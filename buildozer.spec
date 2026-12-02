@@ -6,7 +6,7 @@ package.domain = org.forestpatrol
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,csv
 version = 1.0
-requirements = python3,kivy,pyjnius,requests,urllib3,chardet,idna,certifi,openssl
+requirements = python3,kivy==2.3.0,pyjnius,requests,urllib3,chardet,idna,certifi,openssl
 orientation = portrait
 fullscreen = 1
 
