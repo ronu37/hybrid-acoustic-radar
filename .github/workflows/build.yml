@@ -15,7 +15,7 @@ jobs:
           command: buildozer android debug
           
       - name: Upload artifact
-        uses: action/upload-artifact@v4
+        uses: actions/upload-artifact@v4
         with:
           name: hybrid-acoustic-radar-apk
           path: ${{ steps.buildozer.outputs.filename }}
