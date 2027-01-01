@@ -46,4 +46,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: AcousticRadar-APK
-          path: bin/*.ap
+          path: bin/*.apk
