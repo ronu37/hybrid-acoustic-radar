@@ -23,14 +23,18 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake
 
-      - name: Pre-install Android Command Line Tools
+      - name: Pre-install Android Command Line Tools via Python
         run: |
-          mkdir -p ~/.buildozer/android/platform/android-sdk/cmdline-tools
-          cd ~/.buildozer/android/platform/android-sdk/cmdline-tools
-          wget -q https://google.com -O cmdtools.zip
-          unzip -q cmdtools.zip
-          mv cmdline-tools latest
-          rm cmdtools.zip
+          python3 -c "
+          import urllib.request, zipfile, os, shutil
+          os.makedirs(os.path.expanduser('~/.buildozer/android/platform/android-sdk/cmdline-tools'), exist_ok=True)
+          url = 'https://dl.google.com/android/repository/commandlinetools-linux-17093898_latest.zip'
+          zip_path = '/tmp/cmdtools.zip'
+          urllib.request.urlretrieve(url, zip_path)
+          with zipfile.ZipFile(zip_path, 'r') as z:
+              z.extractall('/tmp/cmd_extract')
+          shutil.move('/tmp/cmd_extract/cmdline-tools', os.path.expanduser('~/.buildozer/android/platform/android-sdk/cmdline-tools/latest'))
+          "
           yes | ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=$HOME/.buildozer/android/platform/android-sdk "platforms;android-33" "build-tools;33.0.2"
 
       - name: Install Buildozer and Cython
