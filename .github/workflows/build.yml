@@ -37,8 +37,7 @@ jobs:
           shutil.move('/tmp/cmd_extract/cmdline-tools', os.path.expanduser('~/.buildozer/android/platform/android-sdk/cmdline-tools/latest'))
           "
           chmod -R +x ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin
-          mkdir -p ~/.buildozer/android/platform/android-sdk/tools/bin
-          ln -s ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager ~/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager
+          cp -r ~/.buildozer/android/platform/android-sdk/cmdline-tools/lateest -/.buildozer/android/platform/android-sdk/tools
           yes | ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=$HOME/.buildozer/android/platform/android-sdk "platform-tools" "platforms;android-33" "build-tools;33.0.2"
 
       - name: Install Buildozer and Cython
