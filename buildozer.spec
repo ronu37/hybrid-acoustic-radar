@@ -16,6 +16,7 @@ android.minapi = 21
 android.ndk = 25c
 android.build_tools_version = 33.0.2
 android.accept_sdk_license = True
+android.skip_update = True
 android.sdk_path = /home/runner/.buildozer/android/platform/android-sdk
 android.archs = arm64-v8a
 
