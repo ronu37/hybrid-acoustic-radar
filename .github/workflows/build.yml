@@ -23,6 +23,16 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev automake
 
+      - name: Pre-install Android Command Line Tools
+        run: |
+          mkdir -p ~/.buildozer/android/platform/android-sdk/cmdline-tools
+          cd ~/.buildozer/android/platform/android-sdk/cmdline-tools
+          wget -q https://google.com -O cmdtools.zip
+          unzip -q cmdtools.zip
+          mv cmdline-tools latest
+          rm cmdtools.zip
+          yes | ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=$HOME/.buildozer/android/platform/android-sdk "platforms;android-33" "build-tools;33.0.2"
+
       - name: Install Buildozer and Cython
         run: |
           pip install --upgrade pip
@@ -36,6 +46,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: AcousticRadar-APK
-          path: bin/*.apk
-      
-      
+          path: bin/*.ap
